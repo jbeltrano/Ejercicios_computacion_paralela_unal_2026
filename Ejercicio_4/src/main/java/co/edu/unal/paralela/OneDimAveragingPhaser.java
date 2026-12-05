@@ -19,7 +19,7 @@ public final class OneDimAveragingPhaser {
      * @param iterations El número de iteraciones que deben ser ejecutadas
      * @param myNew Un arreglo 'double' que inicia como el arreglo de salida
      * @param myVal Un arreglo 'double' que contiene la entrada inicial
-     *        del problema del promedio iterativo 
+     *        del problema del promedio iterativo
      * @param n El tamaño de este problema
      */
     public static void runSequential(final int iterations, final double[] myNew,
@@ -44,8 +44,8 @@ public final class OneDimAveragingPhaser {
      * @param iterations El número de iteraciones que deben ser ejecutadas
      * @param myNew Un arreglo 'double' que inicia como el arreglo de salida
      * @param myVal Un arreglo 'double' que contiene la entrada inicial
-     *        del problema del promedio iterativo 
-     * @param tasks El número de hilos/tareas para procesar 
+     *        del problema del promedio iterativo
+     * @param tasks El número de hilos/tareas para procesar
      */
     public static void runParallelBarrier(final int iterations,
             final double[] myNew, final double[] myVal, final int n,
@@ -91,7 +91,7 @@ public final class OneDimAveragingPhaser {
 
     /**
      * Un ejemplo de implmentación paralela de promedio iterativo unidimiensional
-     * que utiliza los APIs phasers.arrive y Phaser.awaitAdvance para traslapar 
+     * que utiliza los APIs phasers.arrive y Phaser.awaitAdvance para traslapar
      * la computación con "barrier completion".
      *
      * PARA HACER: Completar este método basado en los métodos runSequential y
@@ -100,8 +100,8 @@ public final class OneDimAveragingPhaser {
      * @param iterations El número de iteraciones que deben ser ejecutadas
      * @param myNew Un arreglo 'double' que inicia como el arreglo de salida
      * @param myVal Un arreglo 'double' que contiene la entrada inicial
-     *        del problema del promedio iterativo 
-     * @param tasks El número de hilos/tareas para procesar 
+     *        del problema del promedio iterativo
+     * @param tasks El número de hilos/tareas para procesar
      */
     public static void runParallelFuzzyBarrier(final int iterations,
             final double[] myNew, final double[] myVal, final int n,
@@ -133,11 +133,11 @@ public final class OneDimAveragingPhaser {
                     phs[i].arrive();
                     if(i-1>=0){
 //                        System.out.println("Arrived task "+ i +" Waiting for "+ (i-1));
-                        phs[i-1].awaitAdvance(1);
+                        phs[i-1].awaitAdvance(iter);
                     }
                     if(i+1<tasks){
 //                        System.out.println("Arrived task "+ i +" Waiting for "+ (i+1));
-                        phs[i+1].awaitAdvance(1);
+                        phs[i+1].awaitAdvance(iter);
                     }
 
                     double[] temp = threadPrivateMyNew;
